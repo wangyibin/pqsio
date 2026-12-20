@@ -33,6 +33,21 @@ failures. Passing pairs fixtures does not establish full CPhasing pipeline
 compatibility. Other PyArrow versions, aarch64, other operating systems and
 prebuilt Python/Conda packages need separate acceptance.
 
+## v0.2.6 source-release acceptance
+
+Validated on Linux x86-64 with the locked Pixi environment.
+
+- `pixi run --locked test` passed 53 Rust tests and 191 Python/C/C++ tests
+  with an independent Cooler 0.10.4 reader. The opt-in Rust performance
+  measurement was ignored. No Python tests were skipped.
+- Strict Clippy, the documentation build, version checks and offline crate
+  inventory passed.
+- All 10 CPhasing compatibility tests passed with CPhasing v0.3.17, Python
+  3.12.0 and PyArrow 18.1.0. The older PyArrow 10.0.1 case remains excluded.
+- The Bioconda recipe tests passed in a temporary Python 3.12 environment
+  with the Python wheel and links to the development CLI, library and headers.
+  Library discovery worked with `PQSIO_LIBRARY` unset.
+
 ## v0.2.5 source-release acceptance
 
 Validated with the same Linux x86-64 environment and compatibility scope below:
@@ -158,8 +173,8 @@ Before creating an annotated release tag:
    Do not move an existing tag to include later fixes.
 
 A Git source release does not bundle a compiled shared library. Python users
-must build/provide the native library and set `PQSIO_LIBRARY`; prebuilt Python
-or Conda distribution requires a separate packaging step. Only build final
+can install the native library in `sys.prefix/lib` or point `PQSIO_LIBRARY`
+at a build elsewhere. An explicit path takes precedence. Only build final
 native release artifacts with the explicit `build-release` task.
 
 The additional `tests/test_compatibility.py` integration suite requires a

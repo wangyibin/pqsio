@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.6 — 2026-12-20
+
+- Find the native library in `sys.prefix/lib` before searching system paths.
+  An explicit `PQSIO_LIBRARY` setting still takes precedence.
+- Update the locked `ethnum` dependency to 1.5.3 for compatibility with newer
+  Rust compilers.
+- Include zlib headers and the linker library in the Pixi build environment.
+
 ## 0.2.5 — 2026-10-09
 
 - Add GitHub Actions workflows for GitHub Pages documentation deployment and
